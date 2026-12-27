@@ -2,11 +2,7 @@
 const express = require('express');
 
 const app = express();
-
 const PORT = process.env.PORT || 3000;
-
-// Replace this with your transformed email address
-const EMAIL_PATH = 'sujeetmore600@student_sfit_ac_in';
 
 function gcd(a, b) {
     while (b !== 0n) {
@@ -14,7 +10,6 @@ function gcd(a, b) {
         b = a % b;
         a = temp;
     }
-
     return a;
 }
 
@@ -22,8 +17,7 @@ function lcm(a, b) {
     return (a / gcd(a, b)) * b;
 }
 
-app.get('/' + EMAIL_PATH, (req, res) => {
-
+app.get('/sujeetmore600_student_sfit_ac_in', (req, res) => {
     const x = req.query.x;
     const y = req.query.y;
 
@@ -37,13 +31,8 @@ app.get('/' + EMAIL_PATH, (req, res) => {
     }
 
     try {
-        const num1 = BigInt(x);
-        const num2 = BigInt(y);
-
-        const result = lcm(num1, num2);
-
+        const result = lcm(BigInt(x), BigInt(y));
         return res.type('text/plain').send(result.toString());
-
     } catch (error) {
         return res.type('text/plain').send('NaN');
     }
